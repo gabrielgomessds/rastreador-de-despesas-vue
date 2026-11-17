@@ -1,13 +1,23 @@
 <template>
     <h3>Histórico</h3>
     <ul id="list" class="list">
-        <li class="minus">
-            Dinheiro <span>-R$400</span>
-            <button class="delete-btn">x</button>
-        </li>
-        <li class="plus">
-            Contracheque <span>+R$800</span>
-            <button class="delete-btn">x</button>
+        <li v-for="transaction in transactions" :key="transaction.id"
+            :class="transaction.amount < 0 ? 'minus' : 'plus'">
+            {{ transaction.text }} <span>${{ transaction.amount }}</span><button class="delete-btn"
+                @click="deleteTransaction(transaction.id)">
+                x
+            </button>
         </li>
     </ul>
 </template>
+
+<script setup>
+ import { defineProps } from 'vue';
+
+ const props = defineProps({
+    transactions:{
+        type: Array,
+        required: true
+    }
+ })
+</script>
