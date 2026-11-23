@@ -1,7 +1,35 @@
-@import url('https://fonts.googleapis.com/css?family=Lato&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=DM+Sans:wght@400;500;600&display=swap');
 
 :root {
-  --box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12), 0 1px 2px rgba(0, 0, 0, 0.24);
+  --bg: #f1f0f8;
+  --surface: #ffffff;
+  --ink: #1d1838;
+  --muted: #6d6a85;
+  --line: #e3e1f0;
+  --field: #f7f6fc;
+  --accent: #6c4df6;
+  --plus: #0f9d68;
+  --minus: #d9404a;
+  --hero: #1d1838;
+  --plus-on-hero: #3dd598;
+  --minus-on-hero: #ff6b73;
+  --shadow: 0 1px 2px rgba(30, 20, 80, 0.06), 0 6px 18px -8px rgba(30, 20, 80, 0.18);
+  --display: 'Bricolage Grotesque', 'DM Sans', sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #120f24;
+    --surface: #1c1836;
+    --ink: #f2f0ff;
+    --muted: #9a96b8;
+    --line: #2e2950;
+    --field: #151230;
+    --plus: #3dd598;
+    --minus: #ff6b73;
+    --hero: #2a2160;
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 20px -10px rgba(0, 0, 0, 0.6);
+  }
 }
 
 * {
@@ -9,42 +37,68 @@
 }
 
 body {
-  background-color: #f7f7f7;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
+  background-color: var(--bg);
+  color: var(--ink);
+  display: block;
   min-height: 100vh;
   margin: 0;
-  font-family: 'Lato', sans-serif;
-  font-size: 18px;
+  font-family: 'DM Sans', system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
 }
 
 .container {
   margin: 30px auto;
-  width: 400px;
+  width: min(100%, 740px);
+  padding: 0 20px;
+}
+
+.title {
+  text-align: center;
+  padding: 0px 10px;
+  margin-top: 20px;
+}
+
+/* Títulos */
+h2 {
+  font-family: var(--display);
+  font-size: 1.5rem;
+  letter-spacing: -0.01em;
+  margin: 0 0 24px;
 }
 
 h1 {
-  letter-spacing: 1px;
-  margin: 0;
+  font-family: var(--display);
+  font-size: 3rem;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  margin: 2px 0 0;
+  overflow-wrap: anywhere;
 }
 
 h3 {
-  border-bottom: 1px solid #bbb;
-  padding-bottom: 10px;
-  margin: 40px 0 10px;
+  font-family: var(--display);
+  font-size: 1.125rem;
+  border-bottom: 0;
+  padding-bottom: 0;
+  margin: 36px 0 12px;
 }
 
 h4 {
+  color: var(--muted);
+  font-size: 0.9rem;
+  font-weight: 500;
+  text-transform: none;
   margin: 0;
-  text-transform: uppercase;
 }
 
+/* Cartão de renda e despesas */
 .inc-exp-container {
-  background-color: #fff;
-  box-shadow: var(--box-shadow);
-  padding: 20px;
+  background-color: var(--hero);
+  color: #fff;
+  border-radius: 24px;
+  box-shadow: 0 18px 40px -18px rgba(60, 40, 160, 0.55);
+  padding: 22px 12px;
   display: flex;
   justify-content: space-between;
   margin: 20px 0;
@@ -56,97 +110,182 @@ h4 {
 }
 
 .inc-exp-container > div:first-of-type {
-  border-right: 1px solid #dedede;
+  border-right: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.inc-exp-container h4 {
+  color: rgba(255, 255, 255, 0.7);
 }
 
 .money {
-  font-size: 20px;
-  letter-spacing: 1px;
-  margin: 5px 0;
+  font-family: var(--display);
+  font-size: 1.35rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  margin: 4px 0 0;
 }
 
 .money.plus {
-  color: #2ecc71;
+  color: var(--plus-on-hero);
 }
 
 .money.minus {
-  color: #c0392b;
+  color: var(--minus-on-hero);
+}
+
+/* Formulário */
+form {
+  background-color: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+  padding: 20px;
 }
 
 label {
   display: inline-block;
-  margin: 10px 0;
+  font-weight: 600;
+  font-size: 0.9rem;
+  margin: 10px 0 6px;
 }
 
 input[type='text'],
 input[type='number'] {
-  border: 1px solid #dedede;
-  border-radius: 2px;
+  background-color: var(--field);
+  border: 1.5px solid var(--line);
+  border-radius: 12px;
+  color: var(--ink);
   display: block;
-  font-size: 16px;
-  padding: 10px;
+  font: inherit;
+  padding: 13px 14px;
   width: 100%;
+}
+
+input::placeholder {
+  color: var(--muted);
+}
+
+input[type='text']:focus,
+input[type='number']:focus {
+  outline: 0;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(108, 77, 246, 0.22);
 }
 
 .btn {
   cursor: pointer;
-  background-color: #9c88ff;
-  box-shadow: var(--box-shadow);
-  color: #fff;
+  background-color: var(--accent);
   border: 0;
+  border-radius: 14px;
+  color: #fff;
   display: block;
-  font-size: 16px;
-  margin: 10px 0 30px;
-  padding: 10px;
+  font: inherit;
+  font-weight: 600;
+  margin: 20px 0 0;
+  padding: 14px;
   width: 100%;
+  transition: transform 0.12s ease, filter 0.12s ease;
 }
 
-.btn:focus,
-.delete-btn:focus {
-  outline: 0;
+.btn:hover {
+  filter: brightness(1.08);
 }
 
+.btn:active {
+  transform: scale(0.98);
+}
+
+.btn:focus-visible,
+.delete-btn:focus-visible {
+  outline: 3px solid rgba(108, 77, 246, 0.5);
+  outline-offset: 2px;
+}
+
+/* Histórico */
 .list {
   list-style-type: none;
   padding: 0;
-  margin-bottom: 40px;
+  margin: 0 0 40px;
 }
 
 .list li {
-  background-color: #fff;
-  box-shadow: var(--box-shadow);
-  color: #333;
+  background-color: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+  color: var(--ink);
   display: flex;
   justify-content: space-between;
+  align-items: center;
+  gap: 12px;
   position: relative;
-  padding: 10px;
+  padding: 14px 52px 14px 18px;
   margin: 10px 0;
+  overflow: hidden;
 }
 
 .list li.plus {
-  border-right: 5px solid #2ecc71;
+  border-right: 0;
+  box-shadow: inset -5px 0 0 var(--plus), var(--shadow);
 }
 
 .list li.minus {
-  border-right: 5px solid #c0392b;
+  border-right: 0;
+  box-shadow: inset -5px 0 0 var(--minus), var(--shadow);
+}
+
+.list li span {
+  font-family: var(--display);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.list li.plus span {
+  color: var(--plus);
+}
+
+.list li.minus span {
+  color: var(--minus);
 }
 
 .delete-btn {
   cursor: pointer;
-  background-color: #e74c3c;
+  background-color: transparent;
   border: 0;
-  color: #fff;
+  border-radius: 8px;
+  color: var(--muted);
   font-size: 20px;
-  line-height: 20px;
-  padding: 2px 5px;
+  line-height: 1;
+  width: 32px;
+  height: 32px;
   position: absolute;
   top: 50%;
-  left: 0;
-  transform: translate(-100%, -50%);
+  right: 12px;
+  transform: translateY(-50%);
   opacity: 0;
-  transition: opacity 0.3s ease;
+  transition: opacity 0.2s ease, background-color 0.2s ease, color 0.2s ease;
 }
 
-.list li:hover .delete-btn {
+.delete-btn:hover {
+  background-color: var(--field);
+  color: var(--minus);
+}
+
+.list li:hover .delete-btn,
+.delete-btn:focus-visible {
   opacity: 1;
+}
+
+/* Em telas de toque não existe hover: o botão fica sempre visível */
+@media (hover: none) {
+  .delete-btn {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
 }

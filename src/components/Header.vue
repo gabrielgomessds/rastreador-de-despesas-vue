@@ -1,5 +1,5 @@
 <template>
-    <h2>Rastreador de Despesas</h2>
+    <h2 class="title">Rastreador de Despesas</h2>
 </template>
 
 <script></script>
