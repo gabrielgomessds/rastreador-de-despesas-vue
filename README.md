@@ -1,38 +1,59 @@
-# rastreador-de-despesas-vue
+# Rastreador de Despesas
 
-This template should help get you started developing with Vue 3 in Vite.
+Aplicação web para controlar suas finanças de forma simples: registre rendas e despesas, acompanhe o saldo e veja o histórico de transações em uma interface moderna e responsiva.
 
-## Recommended IDE Setup
+Desenvolvido com **Vue 3** e **Vite**.
 
-[VS Code](https://code.visualstudio.com/) + [Vue (Official)](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur).
+<!-- Adicione uma captura de tela do projeto aqui:
+![Rastreador de Despesas](./docs/screenshot.png)
+-->
 
-## Recommended Browser Setup
+## Funcionalidades
 
-- Chromium-based browsers (Chrome, Edge, Brave, etc.):
-  - [Vue.js devtools](https://chromewebstore.google.com/detail/vuejs-devtools/nhdogjmejiglipccpnnnanhbledajbpd)
-  - [Turn on Custom Object Formatter in Chrome DevTools](http://bit.ly/object-formatters)
-- Firefox:
-  - [Vue.js devtools](https://addons.mozilla.org/en-US/firefox/addon/vue-js-devtools/)
-  - [Turn on Custom Object Formatter in Firefox DevTools](https://fxdx.dev/firefox-devtools-custom-object-formatters/)
+- Saldo atual, total de renda e total de despesas sempre visíveis
+- Adição de transações pelo sinal do valor: `+` para renda e `-` para despesa
+- Histórico de transações com indicação visual de renda (verde) e despesa (vermelho)
+- Exclusão de transações
+- Notificações de feedback com [Vue Toastification](https://github.com/Maronato/vue-toastification)
+- Layout responsivo e modo escuro automático
 
-## Customize configuration
+## 🛠️ Tecnologias
 
-See [Vite Configuration Reference](https://vite.dev/config/).
+| Tecnologia | Uso |
+| --- | --- |
+| [Vue 3](https://vuejs.org/) | Interface e reatividade |
+| [Vite](https://vitejs.dev/) | Ambiente de desenvolvimento e build |
+| [Vue Toastification](https://github.com/Maronato/vue-toastification) | Notificações |
+| CSS | Estilização (Bricolage Grotesque e DM Sans via Google Fonts) |
 
-## Project Setup
+## Pré-requisitos
 
-```sh
+- [Node.js](https://nodejs.org/) `^22.18.0` ou `>=24.12.0`
+- npm (já vem com o Node.js)
+
+## Como executar
+
+```bash
+# 1. Clone o repositório
+git clone https://github.com/gabrielgomessds/rastreador-de-despesas-vue.git
+
+# 2. Entre na pasta do projeto
+cd rastreador-de-despesas-vue
+
+# 3. Instale as dependências
 npm install
-```
 
-### Compile and Hot-Reload for Development
-
-```sh
+# 4. Inicie o servidor de desenvolvimento
 npm run dev
 ```
 
-### Compile and Minify for Production
+Depois, abra o endereço exibido no terminal (normalmente `http://localhost:5173`).
 
-```sh
-npm run build
-```
+## Como usar
+
+1. Digite o nome do item (ex.: `Mercado`).
+2. Digite o valor com sinal:
+   - `-49,90` para registrar uma **despesa**
+   - `+3000` para registrar uma **renda**
+3. Clique em **Adicionar transação**.
+4. Acompanhe o saldo e o histórico atualizados na hora.
