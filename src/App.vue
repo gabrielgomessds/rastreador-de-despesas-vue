@@ -45,7 +45,7 @@ const expenses = computed(() => {
     <Header></Header>
     <div class="container">
         <Balance :total="total"/>
-        <IncomeExpenses :income="income" :expenses="expenses"/>
+        <IncomeExpenses :income="+income" :expenses="+expenses"/>
         <TransactionLists :transactions="transactions" />
         <AddTransaction/>
     </div>
