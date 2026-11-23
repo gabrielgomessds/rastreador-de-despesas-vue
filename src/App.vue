@@ -5,7 +5,9 @@
     import TransactionLists from './components/TransactionLists.vue';
     import AddTransaction from './components/AddTransaction.vue';
     import { ref,computed } from 'vue';
+    import { useToast } from 'vue-toastification';
 
+    const toast = useToast()
     const transactions = ref([
     { id: 1, text: 'Leite', amount: -22.99 },
     { id: 2, text: 'Café', amount: 22.99 },
@@ -38,16 +40,31 @@ const expenses = computed(() => {
     }, 0).toFixed(2)
 });
 
+//Adicionar transação
+const handleTransactionSubmitted = (transactionData) => {
+    transactions.value.push({
+        id:generateUniqueId(),
+        text: transactionData.text,
+        amount: transactionData.amount,
+    });
+
+    toast.success('Transação adicionada')
+}
+
+//Gera um ID unico
+const generateUniqueId = () => {
+    return Math.floor(Math.random() * 100000)
+}
     
 </script>
 
 <template>
     <Header></Header>
     <div class="container">
-        <Balance :total="total"/>
+        <Balance :total="+total"/>
         <IncomeExpenses :income="+income" :expenses="+expenses"/>
         <TransactionLists :transactions="transactions" />
-        <AddTransaction/>
+        <AddTransaction @transactionSubmitted="handleTransactionSubmitted"/>
     </div>
 </template>
 
