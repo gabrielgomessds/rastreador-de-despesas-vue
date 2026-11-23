@@ -51,7 +51,15 @@ const handleTransactionSubmitted = (transactionData) => {
     toast.success('Transação adicionada')
 }
 
-//Gera um ID unico
+// Excluir transação
+const handleTransactionDelete = (id) => {
+    transactions.value = transactions.value.filter(
+        (transaction) => transaction.id !== id);
+
+        toast.success('Transação excluida com sucesso')
+}
+
+// Gera um ID unico
 const generateUniqueId = () => {
     return Math.floor(Math.random() * 100000)
 }
@@ -63,7 +71,7 @@ const generateUniqueId = () => {
     <div class="container">
         <Balance :total="+total"/>
         <IncomeExpenses :income="+income" :expenses="+expenses"/>
-        <TransactionLists :transactions="transactions" />
+        <TransactionLists :transactions="transactions" @transactionDelete="handleTransactionDelete" />
         <AddTransaction @transactionSubmitted="handleTransactionSubmitted"/>
     </div>
 </template>
