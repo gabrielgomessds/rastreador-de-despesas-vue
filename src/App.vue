@@ -4,16 +4,19 @@
     import IncomeExpenses from './components/IncomeExpenses.vue';
     import TransactionLists from './components/TransactionLists.vue';
     import AddTransaction from './components/AddTransaction.vue';
-    import { ref,computed } from 'vue';
+    import { ref,computed,onMounted } from 'vue';
     import { useToast } from 'vue-toastification';
 
     const toast = useToast()
-    const transactions = ref([
-    { id: 1, text: 'Leite', amount: -22.99 },
-    { id: 2, text: 'Café', amount: 22.99 },
-    { id: 3, text: 'Açúcar', amount: 22.99 },
-    { id: 4, text: 'Sal', amount: 22.99 },
-]);
+    const transactions = ref([]);
+
+    onMounted(() => {
+        const savedTransaction = JSON.parse(localStorage.getItem('transactions'));
+
+        if(savedTransaction) {
+            transactions.value = savedTransaction;
+        }
+    })
 
 //Pega o Total
 const total = computed(() => {
@@ -48,6 +51,8 @@ const handleTransactionSubmitted = (transactionData) => {
         amount: transactionData.amount,
     });
 
+    saveTransactionToLocalStorage();
+
     toast.success('Transação adicionada')
 }
 
@@ -56,12 +61,19 @@ const handleTransactionDelete = (id) => {
     transactions.value = transactions.value.filter(
         (transaction) => transaction.id !== id);
 
+        saveTransactionToLocalStorage();
+
         toast.success('Transação excluida com sucesso')
 }
 
 // Gera um ID unico
 const generateUniqueId = () => {
     return Math.floor(Math.random() * 100000)
+}
+
+// Salvar no localStorage
+const saveTransactionToLocalStorage = () => {
+    localStorage.setItem('transactions', JSON.stringify(transactions.value))
 }
     
 </script>

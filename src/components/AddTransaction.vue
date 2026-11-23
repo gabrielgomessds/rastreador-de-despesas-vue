@@ -2,12 +2,12 @@
     <h3>Adicionar nova transação</h3>
     <form action="" id="form" @submit.prevent="onSubmit()">
         <div class="form-control">
-            <label for="text">Texto:</label>
-            <input type="text" id="text" v-model="text" placeholder="Digite o texto">
+            <label for="text">Item:</label>
+            <input type="text" id="text" v-model="text" placeholder="Digite o item">
         </div>
         <div class="form-control">
-            <label for="amount">Quantia <br/>(Negativo - Dispesa, Positivo - Renda)</label>
-            <input type="number" v-model="amount" id="quantia" placeholder="Digite a quantia...">
+            <label for="amount">Valor <br/>(Negativo - Dispesa, Positivo - Renda)</label>
+            <input type="text" v-model="amount" id="quantia" placeholder="Digite o valor">
         </div>
         <button class="btn">Adicionar Transação</button>
     </form>
