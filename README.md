@@ -57,3 +57,6 @@ Depois, abra o endereço exibido no terminal (normalmente `http://localhost:5173
    - `+3000` para registrar uma **renda**
 3. Clique em **Adicionar transação**.
 4. Acompanhe o saldo e o histórico atualizados na hora.
+<br/>
+<img width="1870" height="929" alt="rastreador-de-desésas-novo-final" src="https://github.com/user-attachments/assets/93323019-eee7-4aa6-bea5-ea6e08026857" />
+
